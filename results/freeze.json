@@ -1,0 +1,21 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T00:52:38+0530",
+ "files": {
+  "PROTOCOL.md": "9f0b0aeaf319a5c91ec7076b6b782e593dc87aa3bb484a8207ff4a987a1cfb9d",
+  "environment/pyproject.toml": "a4afb745558d91ab38b0223c0474dfffaa81bd08a1792e09d34a6f3060a0d442",
+  "environment/uv.lock": "c532e2c1ecd851d94ba4277ee6230781af1bc8e17972a9f0fab4a501b7328a70",
+  "scripts/_paths.py": "3b26fc2c58b6bcbec629eb1caaca2e451bc97ee70ea44f78ea4ac5087639774e",
+  "scripts/extension_config.json": "c95dc449e660c28e061f821842b0fe670ad5225cf0c87ba4ddf7dfef0466cd3b",
+  "scripts/run_extension.py": "c1a79c152359cb987d6fe21371d8716678e31bfabc429344991d09108b7b22b8",
+  "src/npw_study/__init__.py": "acba388cf1f821d8051ffbbaf05c3731230a542e7c7c58e584e1d71703740f4c",
+  "src/npw_study/analysis.py": "2205af055cd2168893fe8fa7c980dd1d7fd0329bc04882fb124d3be450f423d3",
+  "src/npw_study/dgp.py": "9a297b05b8e9bfa668865cf061ac9298930c528b5fefc09063f57afca49ecf4f",
+  "src/npw_study/estimators.py": "95d241a1f7c1d6bb6d868b7f1fa286ff30b69ff34ebce918789d104fd5786340",
+  "src/npw_study/experiment.py": "0eccfaa387b5cf1704253420c94809268787f7b8017b8ca733a0e9582f83eaad",
+  "src/npw_study/nuisance.py": "06d92f026a76b54c0df31fad3fb95a864f303eac7d41d5f1e2828406e165298b",
+  "src/npw_study/pool.py": "ab1fd0b1ed28e42907c9b38862a58c88071e9721d31f34ad167622474d3524a6",
+  "tests/test_estimators.py": "6bf6fbabf123cf9c6677fa1260c3c0f919816fb748dc9390bddee61cc38e8a94",
+  "tests/test_runner_guard.py": "b891b766796cff98276e15e4ec139460785e21c42e17bad746e1438c936c64d8"
+ }
+}

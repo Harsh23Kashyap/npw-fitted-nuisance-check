@@ -1,0 +1,47 @@
+{
+ "label": "clean rerun",
+ "environment": "the sealed uv environment (environment/.venv, Python 3.11.15, uv.lock unchanged), no new build; python -B with PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty, never-created directory so no existing __pycache__ was read, PYTHONNOUSERSITE=1; 0 .pyc files written during the run",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./private/no-pycache PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/with_receipt.py ./results/receipts/extension-run-2.json.gz -- ./environment/.venv/bin/python -B scripts/rerun_extension.py",
+  "cd . && ./environment/.venv/bin/python -B validate/compare_rerun.py"
+ ],
+ "wrapper": "scripts/rerun_extension.py runs the sealed scripts/run_extension.py main(run_name='run-2') unedited; it redirects only the final run record from results/extension-run.json (run-1's, already present) to results/extension/run-2/runner-record.json",
+ "receipt": {
+  "path": "results/receipts/extension-run-2.json.gz",
+  "returncode": 0,
+  "seconds": 20.62,
+  "stderr_empty": true
+ },
+ "methods_rerun": [
+  "Standard",
+  "Naive",
+  "NPW v=0.01",
+  "NPW v=0.5",
+  "NPW v=1.0",
+  "NPW fitted",
+  "NPW matched"
+ ],
+ "compared": [
+  "results/extension/run-1/summary.json against run-2/summary.json, every field",
+  "results/extension/run-1/progress.jsonl against run-2/progress.jsonl, every field of every repetition"
+ ],
+ "fields_compared": {
+  "summary.json": 65,
+  "progress.jsonl": 5550
+ },
+ "excluded_fields": [
+  "seconds (summary.json)",
+  "t (progress.jsonl elapsed time)"
+ ],
+ "tolerances": {
+  "numeric_absolute": 1e-09,
+  "strings": "exact",
+  "source": "PROTOCOL.md, Rerun tolerance"
+ },
+ "max_abs_difference": {
+  "summary.json": 0.0,
+  "progress.jsonl": 0.0
+ },
+ "matched": true,
+ "differences": []
+}

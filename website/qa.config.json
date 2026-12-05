@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-107-bench"],
+  "steps": [
+    {"name": "open the saved repetition in the bench", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#sel-rep", "^2025$"]}]},
+    {"name": "choose a repetition", "actions": [{"select": ["#rep", "2001"]}], "expect": [{"text": ["#sel-rep", "^2001$"]}, {"count": ["#arms-body tr", 5]}]},
+    {"name": "next repetition", "actions": [{"click": "#next"}], "expect": [{"text": ["#sel-rep", "^2002$"]}]},
+    {"name": "compare with another repetition", "actions": [{"select": ["#cmp", "2010"]}], "expect": [{"text": ["#cmp-rep", "^2010$"]}]},
+    {"name": "open the evidence list", "actions": [{"click": "#evidence summary"}], "expect": [{"visible": "#evidence-list li"}, {"count": ["#evidence-list li", 13]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 10
+}

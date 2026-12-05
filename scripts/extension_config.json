@@ -1,0 +1,11 @@
+{
+ "ate": 0.2,
+ "n_samples": 200,
+ "eval_rep_start": 2000,
+ "eval_reps": 150,
+ "matched_seed": 1000000,
+ "bootstrap_draws": 10000,
+ "bootstrap_seed": 7,
+ "tie_margin": 0.002,
+ "pool_sha256": "e5794877e6cbc5eaca01b6e00cc23fa1e9fdf12a4990a4ba8cdf20996e8806b3"
+}

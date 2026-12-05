@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>NPW with fitted nuisance estimates: an independent study</title>
+  <meta name="description" content="Does the NPW estimator for scoring a risk model on randomized trial data lose accuracy when its nuisance estimates are fitted instead of simulated? Our sealed run is inconclusive.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of a paper by Chen, Sjoding and Wiens</p>
+    <h1>Scoring a risk model on trial data: does NPW stay accurate with fitted nuisance estimates?</h1>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the claims and the repetition bench are not shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="opening" aria-labelledby="question-h">
+        <div class="opening-text">
+          <h2 id="question-h" class="eyebrow-h">The question</h2>
+          <p class="question">In the paper's synthetic trial at an average treatment effect (ATE) of 0.2 with 200 rows per sample, does NPW lose accuracy when its nuisance estimates come from a fitted model instead of the paper's independent noise, with the size of the error held equal?</p>
+
+          <h2 class="setting-h">What the paper showed: the authors' released outputs at ATE 0.2</h2>
+          <p class="claim" data-claim="C9"></p>
+
+          <h2 class="setting-h">Our finding on 150 sealed repetitions: inconclusive</h2>
+          <p class="claim" data-claim="C1"></p>
+          <p class="claim" data-claim="C2"></p>
+        </div>
+
+        <div class="opening-side">
+        <aside class="form-card" aria-labelledby="saved-h">
+          <h2 id="saved-h" class="form-title">Saved repetition <span class="mono" id="saved-rep"></span></h2>
+          <p class="form-note">The sealed repetition whose difference sits closest to the cohort mean.</p>
+          <dl class="pair-list form-fields">
+            <dt>Fitted minus matched error</dt><dd><span class="comb" id="saved-d"></span></dd>
+            <dt>Calibration slope of fitted omega</dt><dd><span class="comb" id="saved-s"></span></dd>
+            <dt>Treated rows in the sample</dt><dd><span class="comb" id="saved-n"></span></dd>
+          </dl>
+          <button id="open-saved" type="button" class="primary">Open it in the bench</button>
+        </aside>
+        <h2 class="setting-h">Control arms on the same 150 repetitions</h2>
+        <p class="claim" data-claim="C5"></p>
+        </div>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: a synthetic randomized trial</h2>
+          <h3>What it set out to do</h3>
+          <p>Score a risk model for the outcome a patient would have without treatment, using data from a randomized trial in which treatment has already changed the treated patients' outcomes.</p>
+          <h3>Its method in plain terms</h3>
+          <p>Standard scores the model on control rows only. Naive pools both arms as if no one were treated. NPW (nuisance parameter weighting) keeps the control-row AUROC and adds two terms from the treated rows, weighted by two estimated quantities: omega, the chance of the outcome without treatment, and tau, the effect of treatment. In its synthetic tests the paper builds these estimates by adding independent Gaussian noise of variance v to the true values.</p>
+          <h3>Our reproduction: 30 development repetitions with our model pool</h3>
+          <p class="claim" data-claim="C8"></p>
+          <p>How close we came: a 36.3% reduction here against 36% in the released outputs, with the same ordering of the three estimators.</p>
+        </article>
+
+        <article class="half" aria-labelledby="study-h">
+          <h2 id="study-h">Our study: fitted nuisance estimates on 150 sealed repetitions</h2>
+          <h3>The extension</h3>
+          <p>We replaced the paper's noise with estimates fitted the way an analyst would: a cross-fitted logistic model for each arm. A matched arm uses the true values plus independent noise with the same mean squared error, so the two arms have errors of the same size and differ only in how those errors are structured.</p>
+          <h3>Primary comparison on the 150 sealed repetitions</h3>
+          <p class="claim" data-claim="C3"></p>
+          <p class="claim" data-claim="C4"></p>
+          <h3>Fitted and matched arms against Standard, same 150 repetitions</h3>
+          <p class="claim" data-claim="C6"></p>
+          <h3>Mechanism, same 150 repetitions</h3>
+          <p class="claim" data-claim="C7"></p>
+        </article>
+      </section>
+
+      <section class="bench" id="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Repetition bench: the 150 sealed repetitions of our run</h2>
+        <p class="lede">Pick a repetition and read its figures. Set it against a second one, then download the pair. Every figure is a saved value from the sealed run's per-repetition records.</p>
+        <div class="controls">
+          <div class="field">
+            <label for="rep">Repetition</label>
+            <select id="rep"></select>
+          </div>
+          <div class="field step">
+            <button id="prev" type="button">Previous</button>
+            <button id="next" type="button">Next</button>
+          </div>
+          <div class="field">
+            <label for="cmp">Compare with</label>
+            <select id="cmp"></select>
+          </div>
+          <div class="field play">
+            <button id="play" type="button" aria-describedby="playstate">Play by calibration slope</button>
+            <p id="playstate" class="playstate" aria-live="polite">stopped</p>
+            <p id="reduced-note" class="playstate" hidden>Motion is reduced, so step with the picker or Previous and Next</p>
+          </div>
+        </div>
+
+        <div class="sheets stack-grid">
+          <section class="sheet" aria-labelledby="sel-h">
+            <h3 id="sel-h"><span class="mark mark-picked" aria-hidden="true"></span>Selected <span class="mono" id="sel-rep"></span></h3>
+            <dl class="pair-list form-fields">
+              <dt>Fitted minus matched error</dt><dd><span class="comb" id="sel-d"></span></dd>
+              <dt>Calibration slope of fitted omega</dt><dd><span class="comb" id="sel-s"></span></dd>
+              <dt>Treated rows in the sample</dt><dd><span class="comb" id="sel-n"></span></dd>
+            </dl>
+          </section>
+          <section class="sheet" aria-labelledby="cmp-h">
+            <h3 id="cmp-h"><span class="mark" aria-hidden="true"></span>Compared <span class="mono" id="cmp-rep"></span></h3>
+            <dl class="pair-list form-fields">
+              <dt>Fitted minus matched error</dt><dd><span class="comb" id="cmp-d"></span></dd>
+              <dt>Calibration slope of fitted omega</dt><dd><span class="comb" id="cmp-s"></span></dd>
+              <dt>Treated rows in the sample</dt><dd><span class="comb" id="cmp-n"></span></dd>
+            </dl>
+          </section>
+        </div>
+
+        <div class="scroll-region" role="region" aria-label="Mean absolute AUROC error by arm for the two repetitions" tabindex="0">
+          <table class="arms">
+            <caption>Mean absolute AUROC error over the 60 pool models, by arm</caption>
+            <thead><tr><th scope="col">Arm</th><th scope="col">Selected</th><th scope="col">Compared</th></tr></thead>
+            <tbody id="arms-body"></tbody>
+          </table>
+        </div>
+
+        <figure class="strip">
+          <figcaption id="strip-cap">Fitted minus matched error in each of the 150 repetitions, with the cohort mean, its 95% interval and the protocol's 0.002 margin. The pink dot is the selected repetition; the open ring is the compared one.</figcaption>
+          <div class="scroll-region" role="region" aria-labelledby="strip-cap" tabindex="0">
+            <svg id="strip" viewBox="0 0 720 200" role="img" aria-labelledby="strip-cap"></svg>
+          </div>
+        </figure>
+
+        <div class="export-row">
+          <button id="export" type="button" class="primary">Download this comparison</button>
+          <p class="form-note">A JSON file with both repetitions, their difference, the claim ids and the data hash. Check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</p>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>Application: what the bench does</summary>
+          <p>The bench reads the per-repetition records of the sealed run, one per repetition, as projected into this site's data file. It lets you choose a repetition, compare it with another, step through all of them in order of the fitted omega estimate's calibration slope, and download the comparison. It refits nothing.</p>
+        </details>
+        <details>
+          <summary>Extension: what was sealed and run</summary>
+          <p>The protocol, code, configuration and lock file were sealed before the evaluation cohort ran. The run used repetitions the development slice never touched.</p>
+          <p class="claim" data-claim="C10"></p>
+          <p class="claim" data-claim="C11"></p>
+        </details>
+        <details>
+          <summary>Reproduction: what was replicated</summary>
+          <p>Our generator follows the released draw order and matches the released dataset's summary values exactly at three ATEs. The estimators were reimplemented from the authors' code. The model pool is our own reduced version of the released search, so per-repetition values cannot match the released ones; only orderings and magnitudes can, and those are what the reproduction claim compares.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p class="claim" data-claim="C12"></p>
+          <p class="claim" data-claim="C13"></p>
+          <p>The matched arm holds each nuisance estimate's mean squared error equal. It does not copy other features of the fitted error, such as the coupling of the omega and tau errors. The 60 models in a repetition share one sample and are averaged within it, never counted as independent.</p>
+        </details>
+        <details id="evidence">
+          <summary>Evidence for each claim</summary>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <ul>
+            <li>Paper: Chen, Sjoding and Wiens, "Measuring Model Performance in the Presence of an Intervention", <a href="https://arxiv.org/abs/2511.05805v2">arXiv abstract page</a>.</li>
+            <li>Code: <a href="https://github.com/MLD3/NPW/tree/a398bede5c6155949735a52244075e7dcb928835">MLD3/NPW at commit a398bede</a>, Apache License 2.0. Our estimators are reimplemented from it.</li>
+            <li>Design review: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+            <li>Build: Vite and TypeScript, MIT and Apache License 2.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Measuring Model Performance in the Presence of an Intervention"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

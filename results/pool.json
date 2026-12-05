@@ -1,0 +1,15 @@
+{
+ "seconds": 82.4,
+ "n_trained": 241,
+ "n_selected": 60,
+ "true_auc_min": 0.5018433803053157,
+ "true_auc_max": 0.8622685925739428,
+ "search": "RandomizedSearchCV n_iter 5, cv 3, XGBoost 2.0.3 hist",
+ "pool_path": "../../cache/datasets/npw-a398bed-reduced-pool/pool.npz",
+ "pool_sha256": "e5794877e6cbc5eaca01b6e00cc23fa1e9fdf12a4990a4ba8cdf20996e8806b3",
+ "data_summary_ate_0.2": {
+  "ATE": 0.20000000000000004,
+  "N": 0.55274,
+  "P": 0.64864
+ }
+}

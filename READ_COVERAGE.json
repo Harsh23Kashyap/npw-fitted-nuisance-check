@@ -1,0 +1,139 @@
+{
+  "paper": {
+    "title": "Measuring Model Performance in the Presence of an Intervention",
+    "version": "arXiv 2511.05805v2",
+    "url": "https://arxiv.org/abs/2511.05805v2",
+    "pdf_sha256": "8aef90d415985c2e0a103521117c7a58d2442b0375859bd7708dac0bdeb4d022"
+  },
+  "depth": "express",
+  "pages_total": 16,
+  "pages_read": 7,
+  "pages_skimmed": 9,
+  "pages_read_list": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    14,
+    15
+  ],
+  "pages_skimmed_list": [
+    3,
+    4,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16
+  ],
+  "sections_read": [
+    "Abstract",
+    "Introduction",
+    "Background: Problem Statement",
+    "Background: Preliminaries",
+    "Unbiased Augmentation with NPW (Derivations of NPW, Practical Considerations)",
+    "Experimental Setup (Datasets, Models, Nuisance Parameter Estimation, Evaluation Metrics, Baselines)",
+    "Empirical Results (NPW Augmentation Reduces Estimation Error, NPW Augmentation Improves Model Ranking, NPW Augmentation Boosts Statistical Power)",
+    "Conclusion (including the limitations paragraph)",
+    "Appendix 4 Implementation Details and Table 1",
+    "Appendix 6.1 Synthetic Experiments with Additional ATEs",
+    "Appendix 5 Additional Details about the Readmission Dataset",
+    "Appendix 6.2 Difference in Naive Augmentation's Performance between Synthetic and AMR-UTI Dataset (text; Figure 6 caption)"
+  ],
+  "sections_skimmed": [
+    "Theoretical Analysis of Naive Augmentation (pages 3 to 4)",
+    "Acknowledgements and References (page 8)",
+    "Appendix 1 to 3: bias derivations and NPW derivation (pages 9 to 13)",
+    "Figure 6 on page 16 (caption read, plot not inspected)"
+  ],
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 2 (figures/sim_compare.pdf), rendered to PNG and inspected: (A) MAE against true AUROC at ATE 0.2, (B) C-index against ATE",
+    "Figure 5 (figures/sim_error_compare.pdf), rendered to PNG and inspected: MAE against true AUROC at ATE 0.1, 0.2 and 0.3"
+  ],
+  "figures_not_inspected": [
+    "Figure 1 overview (caption read only)",
+    "Figure 3 LACE against Epic AUROC (caption read only; private data)",
+    "Figure 4 real-world results (caption and text read; credentialed or private data)",
+    "Figure 6 naive condition (caption read only)"
+  ],
+  "tables_read": [
+    "Table 1 hyperparameter search space (read as LaTeX text)"
+  ],
+  "code": {
+    "repo": "https://github.com/MLD3/NPW",
+    "commit": "a398bede5c6155949735a52244075e7dcb928835",
+    "license": "Apache-2.0",
+    "files_read": [
+      {
+        "path": "README.md",
+        "lines": 64
+      },
+      {
+        "path": "src/run_gen_sim.sh",
+        "lines": 8
+      },
+      {
+        "path": "src/run_eval_models_sim.sh",
+        "lines": 20
+      },
+      {
+        "path": "src/gen_sim.py",
+        "lines": 176
+      },
+      {
+        "path": "src/data/simulation.py",
+        "lines": 108
+      },
+      {
+        "path": "src/model/xgb.py",
+        "lines": 37
+      },
+      {
+        "path": "src/eval_models.py",
+        "lines": 118
+      },
+      {
+        "path": "src/eval/auroc.py",
+        "lines": 204
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "src/gen_amruti.py",
+      "reason": "AMR-UTI needs PhysioNet credentialed access; not in the reproduced result"
+    },
+    {
+      "path": "src/run_gen_amruti.sh",
+      "reason": "AMR-UTI path, credentialed data"
+    },
+    {
+      "path": "src/run_eval_models_amruti.sh",
+      "reason": "AMR-UTI path, credentialed data"
+    },
+    {
+      "path": "src/notebooks/",
+      "reason": "plotting notebooks; not read at express depth"
+    },
+    {
+      "path": "checkpoints/",
+      "reason": "released result checkpoints, large; not downloaded"
+    },
+    {
+      "path": "requirementx.txt",
+      "reason": "scanned only for 14 package pins; most pins are conda file:// paths that pip cannot install"
+    }
+  ],
+  "open_questions": [
+    "The paper writes tau_i proportional to sigmoid(w_tau x_i)(1 - w_y x_i) Delta, while src/data/simulation.py (generate_bernouli_rct, hetero) uses sigmoid(X w_tau) (1 - proba_t0) 0.9, rescaled to the target mean ATE. Which form produced Figures 2 and 5?",
+    "The paper writes y ~ Bern(sigmoid(w_y x) + t tau); the code also rescales sigmoid(X W) by 0.9 / max(max P, 0.9) (max_proba 0.9 in run_gen_sim.sh).",
+    "The paper text says the treatment group D1 is reweighted by omega; in evaluate_combine_augmented_AUROC the omega-weighted AUROC term uses all n sampled rows (control and treatment), and the mean of tau times the empirical CDF also uses all n rows.",
+    "The paper reports 65 synthetic models; the code keeps one model per 0.005 bin of true AUROC from 0.5 to the pool maximum, so the count depends on the trained pool.",
+    "Version mismatch: the paper lists scikit-learn 1.5.0 and xgboost 2.0.3; requirementx.txt pins scikit-learn 1.6.1 and an unversioned conda xgboost build.",
+    "The paper uses 's=1.0' once where it means the variance v = 1.0."
+  ]
+}

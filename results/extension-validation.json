@@ -1,0 +1,277 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/run-1/progress.jsonl": "9b99e308d5d38f2c39a849f1cddf76be27ec8a218fc369b622d81eab35260543",
+  "results/extension/run-1/summary.json": "4f5ef2608875381cd32c1e577de339351709dc38bea6fb8d47f905fa9758d483",
+  "results/receipts/extension-run-1.json.gz": "4557dcdde7065846e7856b7f19bafda4fe32a01bdf5fd918aa973c55a817bc90",
+  "PROTOCOL.md": "9f0b0aeaf319a5c91ec7076b6b782e593dc87aa3bb484a8207ff4a987a1cfb9d",
+  "scripts/extension_config.json": "c95dc449e660c28e061f821842b0fe670ad5225cf0c87ba4ddf7dfef0466cd3b",
+  "results/freeze.json": "3dfdc3c531fd7c13779c1bfae0baa4a468e62da0813d106805145a979b6b6f68",
+  "results/pool.json": "3e1ba56198136204c7fa2d70230cb191872e38888bce933060b67a357f2f4ca2",
+  "results/baseline/dev-slice/progress.jsonl": "36ceb3bf1b04668895d29db554c92babc3230570652fc7cb68c9035a29c12c8e"
+ },
+ "pool_file": {
+  "path": "cache/datasets/npw-a398bed-reduced-pool/pool.npz",
+  "sha256": "e5794877e6cbc5eaca01b6e00cc23fa1e9fdf12a4990a4ba8cdf20996e8806b3",
+  "n_models": 60
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "pool file sha256 matches PROTOCOL.md, the sealed config and results/pool.json",
+   "ok": true,
+   "detail": "e5794877e6cbc5eaca01b6e00cc23fa1e9fdf12a4990a4ba8cdf20996e8806b3"
+  },
+  {
+   "name": "sealed files unchanged since the seal",
+   "ok": true,
+   "detail": "15 of 15 files match; changed []"
+  },
+  {
+   "name": "config matches the protocol cohort",
+   "ok": true,
+   "detail": "start 2000, reps 150, bootstrap 10000 seed 7"
+  },
+  {
+   "name": "receipt: sealed runner, exit code 0, empty stderr",
+   "ok": true,
+   "detail": "returncode 0, 15.535 s"
+  },
+  {
+   "name": "repetitions are the protocol cohort in run order, each once",
+   "ok": true,
+   "detail": "150 records, first 2000, last 2149, unique 150, cohort size 150"
+  },
+  {
+   "name": "cohort is disjoint from the development slice and the released repetitions",
+   "ok": true,
+   "detail": "overlap with development slice 0 of 30, with released 0 to 99 0"
+  },
+  {
+   "name": "elapsed time is non-decreasing in run order",
+   "ok": true,
+   "detail": "t from 0.12 to 11.69 s"
+  },
+  {
+   "name": "each record has its own repetition index and all 7 arms with 4 metrics",
+   "ok": true,
+   "detail": "bad records []"
+  },
+  {
+   "name": "per-record identities: |mean signed error| <= MAE, C-index is a count over model pairs, n_treated is a count",
+   "ok": true,
+   "detail": "0 violations over 150 records by 7 arms; first []; pairs 1770"
+  },
+  {
+   "name": "n_reps and n_models",
+   "ok": true,
+   "detail": "n_reps 150 against 150 records, n_models 60 against 60 pool models"
+  },
+  {
+   "name": "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+   "ok": true,
+   "detail": "n 150, mean 0.006197601276 (reported 0.006197601276), sd ddof1 0.00795681 ddof0 0.00793024 (reported 0.00795681), interval 0.00496494 to 0.00750456, max endpoint difference 4e-05"
+  },
+  {
+   "name": "primary decision under the protocol rule",
+   "ok": true,
+   "detail": "recomputed supported, reported supported"
+  },
+  {
+   "name": "sign counts and two-sided exact sign test",
+   "ok": true,
+   "detail": "positive 121, negative 29, zero 0 of 150; p 1.461721181369396e-14 (reported 1.4617211813693968e-14)"
+  },
+  {
+   "name": "mechanism: Spearman rho of s_omega - 1 against the fitted omega-term error slope",
+   "ok": true,
+   "detail": "rho 0.8250446687 (reported 0.8250446687), interval 0.7660 to 0.8668, max endpoint difference 0.0024"
+  },
+  {
+   "name": "secondary_mae_fitted_minus_standard: mean, SD, 95% interval",
+   "ok": true,
+   "detail": "n 150, mean -0.00704786386 (reported -0.00704786386), sd ddof1 0.00828569 ddof0 0.00825803 (reported 0.00828569), interval -0.00837638 to -0.00573027, max endpoint difference 4.1e-05"
+  },
+  {
+   "name": "secondary_mae_matched_minus_standard: mean, SD, 95% interval",
+   "ok": true,
+   "detail": "n 150, mean -0.01324546514 (reported -0.01324546514), sd ddof1 0.00690274 ddof0 0.00687969 (reported 0.00690274), interval -0.0143539 to -0.0121437, max endpoint difference 4.3e-05"
+  },
+  {
+   "name": "identity: D equals the gap between the two secondary means and between the two arm MAEs",
+   "ok": true,
+   "detail": "D 0.00619760127599, secondary gap 0.00619760127599, arm MAE gap 0.00619760127599"
+  },
+  {
+   "name": "arm means of MAE, signed error, C-index and error slope (7 arms by 4)",
+   "ok": true,
+   "detail": "0 of 28 differ; first []"
+  },
+  {
+   "name": "nuisance diagnostic means and mechanism mean slopes",
+   "ok": true,
+   "detail": "0 of 9 differ; []"
+  },
+  {
+   "name": "summary.json equals the summary the runner printed into its receipt",
+   "ok": true,
+   "detail": "receipt stdout parsed as JSON and compared key by key"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two repetitions",
+   "rejected": true,
+   "caught_by": [
+    "repetitions are the protocol cohort in run order, each once",
+    "elapsed time is non-decreasing in run order"
+   ]
+  },
+  {
+   "name": "score change +0.01 in one MAE",
+   "rejected": true,
+   "caught_by": [
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "secondary_mae_fitted_minus_standard: mean, SD, 95% interval",
+    "arm means of MAE, signed error, C-index and error slope (7 arms by 4)"
+   ]
+  },
+  {
+   "name": "score change +1e-6 in one MAE",
+   "rejected": true,
+   "caught_by": [
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "secondary_mae_matched_minus_standard: mean, SD, 95% interval",
+    "arm means of MAE, signed error, C-index and error slope (7 arms by 4)"
+   ]
+  },
+  {
+   "name": "swap two repetitions' scores",
+   "rejected": true,
+   "caught_by": [
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "secondary_mae_fitted_minus_standard: mean, SD, 95% interval"
+   ]
+  },
+  {
+   "name": "membership: last repetition relabelled as development repetition 1000",
+   "rejected": true,
+   "caught_by": [
+    "repetitions are the protocol cohort in run order, each once",
+    "cohort is disjoint from the development slice and the released repetitions"
+   ]
+  },
+  {
+   "name": "membership: one repetition dropped",
+   "rejected": true,
+   "caught_by": [
+    "repetitions are the protocol cohort in run order, each once",
+    "n_reps and n_models",
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "sign counts and two-sided exact sign test",
+    "mechanism: Spearman rho of s_omega - 1 against the fitted omega-term error slope",
+    "secondary_mae_fitted_minus_standard: mean, SD, 95% interval",
+    "secondary_mae_matched_minus_standard: mean, SD, 95% interval",
+    "arm means of MAE, signed error, C-index and error slope (7 arms by 4)",
+    "nuisance diagnostic means and mechanism mean slopes"
+   ]
+  },
+  {
+   "name": "membership: one repetition duplicated over another",
+   "rejected": true,
+   "caught_by": [
+    "repetitions are the protocol cohort in run order, each once",
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "mechanism: Spearman rho of s_omega - 1 against the fitted omega-term error slope",
+    "secondary_mae_fitted_minus_standard: mean, SD, 95% interval",
+    "secondary_mae_matched_minus_standard: mean, SD, 95% interval",
+    "arm means of MAE, signed error, C-index and error slope (7 arms by 4)",
+    "nuisance diagnostic means and mechanism mean slopes"
+   ]
+  },
+  {
+   "name": "label flip: NPW fitted and NPW matched swapped in one repetition",
+   "rejected": true,
+   "caught_by": [
+    "primary endpoint D = MAE(NPW fitted) - MAE(NPW matched): mean, SD, 95% interval",
+    "sign counts and two-sided exact sign test",
+    "secondary_mae_fitted_minus_standard: mean, SD, 95% interval",
+    "secondary_mae_matched_minus_standard: mean, SD, 95% interval",
+    "arm means of MAE, signed error, C-index and error slope (7 arms by 4)"
+   ]
+  },
+  {
+   "name": "label flip: decision changed to tie",
+   "rejected": true,
+   "caught_by": [
+    "primary decision under the protocol rule",
+    "summary.json equals the summary the runner printed into its receipt"
+   ]
+  },
+  {
+   "name": "count change: one positive moved to negative",
+   "rejected": true,
+   "caught_by": [
+    "sign counts and two-sided exact sign test",
+    "summary.json equals the summary the runner printed into its receipt"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.006197601275994794,
+  "primary": {
+   "mean": 0.006197601275994794,
+   "sd_ddof1": 0.007956811803727938,
+   "ci95": [
+    0.0049649376254068634,
+    0.007504557329701453
+   ],
+   "max_ci_endpoint_difference": 3.965183165722738e-05
+  },
+  "primary_decision": "supported",
+  "sign": {
+   "positive": 121,
+   "negative": 29,
+   "zero": 0,
+   "sign_test_p": 1.461721181369396e-14
+  },
+  "mechanism": {
+   "rho": 0.82504466865194,
+   "ci95": [
+    0.766018416962733,
+    0.8667862283475544
+   ],
+   "holds": true
+  },
+  "secondary_mae_fitted_minus_standard": {
+   "mean": -0.007047863859824579,
+   "sd_ddof1": 0.008285692153489533,
+   "ci95": [
+    -0.008376379176910686,
+    -0.005730267848873152
+   ],
+   "max_ci_endpoint_difference": 4.0916601148247717e-05
+  },
+  "secondary_mae_matched_minus_standard": {
+   "mean": -0.013245465135819375,
+   "sd_ddof1": 0.006902736556264842,
+   "ci95": [
+    -0.014353864023607053,
+    -0.012143662003951181
+   ],
+   "max_ci_endpoint_difference": 4.33470247348227e-05
+  },
+  "n_reps": 150,
+  "n_models": 60
+ },
+ "tolerances": {
+  "deterministic": 1e-09,
+  "bootstrap_endpoint": 0.0002,
+  "rho_bootstrap_endpoint": 0.01
+ },
+ "not_checked": [
+  "Per-model estimates are not saved, so each repetition's MAE, signed error, C-index and error slope are taken from progress.jsonl, not recomputed from estimates.",
+  "The data generator, the 200-row sampling, the nuisance fits and the NPW estimator are not reimplemented here; the clean rerun repeats them with the sealed code."
+ ]
+}

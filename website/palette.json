@@ -1,0 +1,172 @@
+{
+ "pairs": [
+  {
+   "name": "light primary text on bg",
+   "fg": "#1d2333",
+   "bg": "#fbfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on bg",
+   "fg": "#434a5c",
+   "bg": "#fbfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#5c6273",
+   "bg": "#fbfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light control border and chart dots on bg",
+   "fg": "#6b7183",
+   "bg": "#fbfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on bg",
+   "fg": "#1d2333",
+   "bg": "#fbfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light primary text on surface",
+   "fg": "#1d2333",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on surface",
+   "fg": "#434a5c",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on surface",
+   "fg": "#5c6273",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light control border and chart dots on surface",
+   "fg": "#6b7183",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on surface",
+   "fg": "#1d2333",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink figures in a pink comb box",
+   "fg": "#1d2333",
+   "bg": "#f0b3c4",
+   "kind": "text"
+  },
+  {
+   "name": "light button text on the ink button",
+   "fg": "#fbfaf8",
+   "bg": "#1d2333",
+   "kind": "text"
+  },
+  {
+   "name": "light ink ring around the pink selected dot",
+   "fg": "#1d2333",
+   "bg": "#fbfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "dark primary text on bg",
+   "fg": "#eceaf0",
+   "bg": "#15171d",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on bg",
+   "fg": "#c5c8d3",
+   "bg": "#15171d",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#a3a7b5",
+   "bg": "#15171d",
+   "kind": "text"
+  },
+  {
+   "name": "dark control border and chart dots on bg",
+   "fg": "#8d92a3",
+   "bg": "#15171d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on bg",
+   "fg": "#eceaf0",
+   "bg": "#15171d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark primary text on surface",
+   "fg": "#eceaf0",
+   "bg": "#1d2029",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on surface",
+   "fg": "#c5c8d3",
+   "bg": "#1d2029",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on surface",
+   "fg": "#a3a7b5",
+   "bg": "#1d2029",
+   "kind": "text"
+  },
+  {
+   "name": "dark control border and chart dots on surface",
+   "fg": "#8d92a3",
+   "bg": "#1d2029",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on surface",
+   "fg": "#eceaf0",
+   "bg": "#1d2029",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink figures in a pink comb box",
+   "fg": "#1d2333",
+   "bg": "#f0b3c4",
+   "kind": "text"
+  },
+  {
+   "name": "dark button text on the ink button",
+   "fg": "#15171d",
+   "bg": "#eceaf0",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink ring around the pink selected dot",
+   "fg": "#eceaf0",
+   "bg": "#15171d",
+   "kind": "ui"
+  },
+  {
+   "name": "light primary text on the interval band",
+   "fg": "#1d2333",
+   "bg": "#e9e6ee",
+   "kind": "text"
+  },
+  {
+   "name": "dark selected dot on the page",
+   "fg": "#f0b3c4",
+   "bg": "#15171d",
+   "kind": "ui"
+  }
+ ]
+}

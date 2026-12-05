@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/npw-repetitions-2025-vs-2049.json"
+exit 0
+PASS export matches data.json (repetitions 2025 and 2049, claims C1, C5, C7)
+

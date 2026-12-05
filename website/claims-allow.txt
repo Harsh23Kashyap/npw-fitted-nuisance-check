@@ -1,0 +1,12 @@
+# Numbers on the site that are not claim values. One token per line.
+# Licence versions in the sources list
+2.0
+4.0
+# Repetition ids that bound the sealed cohort, shown in the bench picker
+2000
+2149
+# Chart axis ticks drawn in the bench
+0.01
+0.02
+0.03
+0.04

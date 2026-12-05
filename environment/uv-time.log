@@ -1,0 +1,1 @@
+( uv lock --python /opt/homebrew/bin/python3.11 > uv-lock.log 2>&1 && =.venv )  0.68s user 1.32s system 14% cpu 13.648 total

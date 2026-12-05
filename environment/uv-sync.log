@@ -1,0 +1,25 @@
+Using CPython 3.11.15 interpreter at: /opt/homebrew/opt/python@3.11/bin/python3.11
+Creating virtual environment at: .venv
+Downloading pandas (10.8MiB)
+Downloading xgboost (1.9MiB)
+Downloading scikit-learn (10.5MiB)
+ Downloaded xgboost
+ Downloaded pandas
+ Downloaded scikit-learn
+Prepared 3 packages in 10.71s
+Installed 15 packages in 1.64s
+ + cloudpickle==3.1.3
+ + iniconfig==2.3.1
+ + joblib==1.6.0
+ + numpy==1.26.4
+ + packaging==26.4
+ + pandas==2.2.2
+ + pluggy==1.7.0
+ + pytest==8.3.3
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + scikit-learn==1.5.0
+ + scipy==1.13.1
+ + threadpoolctl==3.8.0
+ + tzdata==2026.6
+ + xgboost==2.0.3

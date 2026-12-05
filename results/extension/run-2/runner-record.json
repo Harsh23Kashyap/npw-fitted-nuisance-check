@@ -1,0 +1,9 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "run_dir": "results/extension/run-2",
+ "outputs": [
+  "results/extension/run-2/progress.jsonl",
+  "results/extension/run-2/summary.json"
+ ]
+}
